@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI上坟系统 - 数字化传承孝道文化</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9D2933', // 深红色，象征庄重和敬意
+                        secondary: '#D4AF37', // 金黄色，象征尊贵和温暖
+                        accent: '#4A6741', // 深绿色，象征生命和传承
+                        dark: '#121212', // 深黑色，营造庄重氛围
+                        'dark-gray': '#1E1E1E', // 深灰色，作为背景
+                        'medium-gray': '#2D2D2D', // 中灰色，作为卡片背景
+                        light: '#F5F5F5', // 浅灰色，作为文字颜色
+                        'light-gray': '#E0E0E0' // 更浅的灰色，作为次要文字
+                    },
+                    fontFamily: {
+                        sans: ['Microsoft YaHei', 'PingFang SC', 'sans-serif'],
+                        serif: ['SimSun', 'KaiTi', 'serif']
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'burn': 'burn 2s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out',
+                        'slide-down': 'slideDown 0.5s ease-in-out',
+                        'slide-left': 'slideLeft 0.5s ease-in-out',
+                        'slide-right': 'slideRight 0.5s ease-in-out',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        burn: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.7 }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 }
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 }
+                        },
+                        slideLeft: {
+                            '0%': { transform: 'translateX(20px)', opacity: 0 },
+                            '100%': { transform: 'translateX(0)', opacity: 1 }
+                        },
+                        slideRight: {
+                            '0%': { transform: 'translateX(-20px)', opacity: 0 },
+                            '100%': { transform: 'translateX(0)', opacity: 1 }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-sm {
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .incense-smoke {
+                position: relative;
+            }
+            .incense-smoke::after {
+                content: '';
+                position: absolute;
+                top: -20px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 20px;
+                height: 60px;
+                background: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/0b5c5e332a9e40f09ca5608cea2ca4c0~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202602041121119EB26660A89C3404CD41&rrcfp=f06b921b&x-expires=1772767324&x-signature=MqYxrWULCGfse8ozPu10qYCSzkY%3D') no-repeat center/contain;
+                animation: float 3s ease-in-out infinite;
+                opacity: 0.8;
+            }
+            .petal {
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                background: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/74720cacd1a94cb19ea41ed422a4c29e~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202602041121119EB26660A89C3404CD41&rrcfp=f06b921b&x-expires=1772767324&x-signature=9MSOdXuqBw8pVV52py7DVVh1M8E%3D') no-repeat center/contain;
+                animation: float 3s ease-in-out infinite;
+                opacity: 0.8;
+            }
+            .fire {
+                position: absolute;
+                width: 40px;
+                height: 60px;
+                background: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f365f8f50b1346b9868a8ad08ff22ec8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202602041121119EB26660A89C3404CD41&rrcfp=f06b921b&x-expires=1772767324&x-signature=5nX6MXO%2BNVPbedsHB9AeeiUEDn0%3D') no-repeat center/contain;
+                animation: burn 2s ease-in-out infinite;
+                opacity: 0.8;
+            }
+            .animate-on-scroll {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            }
+            .animate-on-scroll.animated {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .glass-effect {
+                background: rgba(26, 26, 26, 0.8);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(212, 175, 55, 0.2);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .btn-primary {
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+            .btn-primary::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: left 0.5s ease;
+            }
+            .btn-primary:hover::before {
+                left: 100%;
+            }
+            .form-input {
+                transition: all 0.3s ease;
+                position: relative;
+            }
+            .form-input:focus {
+                box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2);
+            }
+            .modal {
+                transition: all 0.3s ease;
+                opacity: 0;
+                transform: scale(0.9);
+                pointer-events: none;
+            }
+            .modal.show {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+            .section-transition {
+                transition: all 0.5s ease;
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            .section-transition.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            }
+            .loading-spinner {
+                display: inline-block;
+                width: 20px;
+                height: 20px;
+                border: 2px solid rgba(212, 175, 55, 0.3);
+                border-radius: 50%;
+                border-top-color: #D4AF37;
+                animation: spin 1s ease-in-out infinite;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-light min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="bg-dark-gray border-b border-gray-800 sticky top-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa fa-leaf text-primary text-2xl animate-pulse"></i>
+                <span class="text-xl md:text-2xl font-serif font-bold text-secondary">AI上坟系统</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link text-gray-300 hover:text-secondary transition-colors duration-300 relative group">
+                    首页
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#memorial" class="nav-link text-gray-300 hover:text-secondary transition-colors duration-300 relative group">
+                    灵堂
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#family" class="nav-link text-gray-300 hover:text-secondary transition-colors duration-300 relative group">
+                    家族宗祠
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#ai-assistant" class="nav-link text-gray-300 hover:text-secondary transition-colors duration-300 relative group">
+                    AI助手
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#mailbox" class="nav-link text-gray-300 hover:text-secondary transition-colors duration-300 relative group">
+                    时光信箱
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="login-btn" class="px-4 py-2 border border-secondary text-secondary hover:bg-secondary hover:text-dark transition-all duration-300 rounded-lg btn-primary">登录</button>
+                <button id="register-btn" class="px-4 py-2 bg-primary text-white hover:bg-opacity-80 transition-all duration-300 rounded-lg shadow-md hover:shadow-lg btn-primary">注册</button>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-secondary">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-dark-gray border-t border-gray-800 animate-fade-in shadow-lg">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="mobile-nav-link py-3 text-gray-300 hover:text-secondary transition-colors duration-300 px-2 rounded-lg hover:bg-gray-800">首页</a>
+                <a href="#memorial" class="mobile-nav-link py-3 text-gray-300 hover:text-secondary transition-colors duration-300 px-2 rounded-lg hover:bg-gray-800">灵堂</a>
+                <a href="#family" class="mobile-nav-link py-3 text-gray-300 hover:text-secondary transition-colors duration-300 px-2 rounded-lg hover:bg-gray-800">家族宗祠</a>
+                <a href="#ai-assistant" class="mobile-nav-link py-3 text-gray-300 hover:text-secondary transition-colors duration-300 px-2 rounded-lg hover:bg-gray-800">AI助手</a>
+                <a href="#mailbox" class="mobile-nav-link py-3 text-gray-300 hover:text-secondary transition-colors duration-300 px-2 rounded-lg hover:bg-gray-800">时光信箱</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="flex-grow">
+        <!-- 首页 -->
+        <section id="home" class="min-h-screen bg-gradient-to-b from-dark via-dark-gray to-dark py-20 relative overflow-hidden section-transition">
+            <!-- 背景装饰 -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 w-20 h-20 rounded-full bg-primary blur-3xl"></div>
+                <div class="absolute bottom-20 right-10 w-32 h-32 rounded-full bg-secondary blur-3xl"></div>
+                <div class="absolute top-1/2 left-1/3 w-24 h-24 rounded-full bg-primary blur-3xl"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="md:w-1/2 mb-8 md:mb-0 animate-slide-right">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-secondary leading-tight">
+                            数字化传承<br>
+                            <span class="text-primary relative inline-block">
+                                孝道文化
+                                <span class="absolute -bottom-2 left-0 w-full h-1 bg-primary opacity-50"></span>
+                            </span>
+                        </h1>
+                        <p class="text-lg text-gray-300 mb-8 leading-relaxed max-w-lg">
+                            通过AI技术，为您提供便捷的数字化祭奠服务，让思念不受时空限制，
+                            让亲情跨越生死边界，让家族文化得以永续传承。
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button id="create-memorial-btn" class="px-8 py-4 bg-primary text-white hover:bg-opacity-80 transition-all duration-300 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 btn-primary">
+                                创建灵堂
+                            </button>
+                            <button id="explore-btn" class="px-8 py-4 border border-secondary text-secondary hover:bg-secondary hover:text-dark transition-all duration-300 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-1 btn-primary">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center animate-slide-left">
+                        <div class="relative">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/eb720d255a97590441e9810585422888~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=%2FVzOnlzWlj7s7FF1uLLOD%2Bi5ve4%3D" alt="中式灵堂" class="rounded-lg shadow-2xl max-w-full h-auto max-h-96 object-cover transform hover:scale-105 transition-transform duration-500">
+                            <div class="absolute -bottom-4 -right-4 bg-dark-gray border border-secondary rounded-lg p-3 shadow-lg">
+                                <p class="text-sm text-gray-300">让思念成为永恒</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 功能特点 -->
+                <div class="mt-24">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-secondary">
+                            核心功能
+                        </h2>
+                        <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                            我们提供全方位的数字化祭奠服务，让您的思念和亲情得以永续传承
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- 功能卡片 1 -->
+                        <div class="bg-dark-gray border border-gray-800 rounded-xl p-8 hover:border-secondary transition-all duration-300 transform hover:-translate-y-2 animate-fade-in group card-hover">
+                            <div class="w-20 h-20 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:bg-opacity-30 transition-colors duration-300">
+                                <i class="fa fa-home text-primary text-3xl group-hover:text-secondary transition-colors duration-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4 text-secondary">灵堂创建与管理</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                为逝者创建个性化灵堂，上传照片、生平事迹，永久保存珍贵回忆。
+                            </p>
+                        </div>
+                        <!-- 功能卡片 2 -->
+                        <div class="bg-dark-gray border border-gray-800 rounded-xl p-8 hover:border-secondary transition-all duration-300 transform hover:-translate-y-2 animate-fade-in group card-hover" style="animation-delay: 0.2s;">
+                            <div class="w-20 h-20 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:bg-opacity-30 transition-colors duration-300">
+                                <i class="fa fa-fire text-primary text-3xl group-hover:text-secondary transition-colors duration-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4 text-secondary">虚拟祭奠仪式</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                提供上香、献花、烧纸等传统祭奠仪式的数字化模拟，表达对逝者的敬意。
+                            </p>
+                        </div>
+                        <!-- 功能卡片 3 -->
+                        <div class="bg-dark-gray border border-gray-800 rounded-xl p-8 hover:border-secondary transition-all duration-300 transform hover:-translate-y-2 animate-fade-in group card-hover" style="animation-delay: 0.4s;">
+                            <div class="w-20 h-20 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:bg-opacity-30 transition-colors duration-300">
+                                <i class="fa fa-users text-primary text-3xl group-hover:text-secondary transition-colors duration-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4 text-secondary">家族宗祠</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                建立家族树，记录家族成员信息，增强家族凝聚力，传承家族文化。
+                            </p>
+                        </div>
+                        <!-- 功能卡片 4 -->
+                        <div class="bg-dark-gray border border-gray-800 rounded-xl p-8 hover:border-secondary transition-all duration-300 transform hover:-translate-y-2 animate-fade-in group card-hover" style="animation-delay: 0.6s;">
+                            <div class="w-20 h-20 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:bg-opacity-30 transition-colors duration-300">
+                                <i class="fa fa-comments text-primary text-3xl group-hover:text-secondary transition-colors duration-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4 text-secondary">AI智能助手</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                基于AI技术的逝者形象还原，可进行对话互动，提供情感慰藉。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 灵堂页面 -->
+        <section id="memorial" class="min-h-screen bg-dark py-12 hidden section-transition">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-serif font-bold mb-8 text-center text-secondary">
+                    我的灵堂
+                </h2>
+                
+                <!-- 灵堂列表 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    <!-- 灵堂卡片 1 -->
+                    <div class="bg-dark-gray border border-gray-800 rounded-lg overflow-hidden hover:border-secondary transition-all duration-300 card-hover">
+                        <div class="relative">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/86739c6833dd710d4bc149de55a64d3b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=RbqHHcWDG7g%2FGUu1otWvnhM7%2BUY%3D" alt="灵堂" class="w-full h-48 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">张公讳德</h3>
+                                <p class="text-sm text-gray-300">1945-2023</p>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-400 text-sm mb-4">
+                                慈父张公，一生勤劳善良，为人忠厚，养育子女成人，深受亲友爱戴。
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">创建于 2023-06-15</span>
+                                <button class="enter-memorial-btn px-4 py-2 bg-primary text-white hover:bg-opacity-80 transition-colors rounded text-sm btn-primary">
+                                    进入灵堂
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 灵堂卡片 2 -->
+                    <div class="bg-dark-gray border border-gray-800 rounded-lg overflow-hidden hover:border-secondary transition-all duration-300 card-hover">
+                        <div class="relative">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/be169fd44fc2817c50dc31bd95a22c6d~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=SVBLkoRdTEYJFH%2B8KwDS3BCjjwM%3D" alt="灵堂" class="w-full h-48 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">李母讳秀兰</h3>
+                                <p class="text-sm text-gray-300">1950-2022</p>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-400 text-sm mb-4">
+                                慈母李氏，贤良淑德，持家有道，教育子女有方，邻里称颂。
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">创建于 2022-11-20</span>
+                                <button class="enter-memorial-btn px-4 py-2 bg-primary text-white hover:bg-opacity-80 transition-colors rounded text-sm btn-primary">
+                                    进入灵堂
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 创建灵堂卡片 -->
+                    <div class="bg-dark-gray border border-dashed border-gray-700 rounded-lg flex flex-col items-center justify-center p-8 h-full min-h-[300px] hover:border-secondary transition-all duration-300 cursor-pointer card-hover" id="create-memorial-card">
+                        <div class="w-16 h-16 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-plus text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-secondary">创建新灵堂</h3>
+                        <p class="text-gray-400 text-center text-sm">
+                            为逝者创建一个永久的数字纪念空间
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 灵堂详情模态框 -->
+                <div id="memorial-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 modal">
+                    <div class="bg-dark-gray border border-gray-800 rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                        <div class="sticky top-0 bg-dark-gray p-4 border-b border-gray-800 flex justify-between items-center">
+                            <h3 class="text-2xl font-serif font-bold text-secondary">张公讳德 灵堂</h3>
+                            <button id="close-memorial-modal" class="text-gray-400 hover:text-white">
+                                <i class="fa fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="p-6">
+                            <!-- 灵堂头部 -->
+                            <div class="relative mb-8">
+                                <img src="https://p26-doubao-search-sign.byteimg.com/labis/eb720d255a97590441e9810585422888~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=%2FVzOnlzWlj7s7FF1uLLOD%2Bi5ve4%3D" alt="灵堂" class="w-full h-64 object-cover rounded-lg">
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 rounded-b-lg">
+                                    <h4 class="text-3xl font-serif font-bold text-white mb-2">张公讳德</h4>
+                                    <p class="text-gray-300">1945年5月15日 - 2023年3月20日</p>
+                                </div>
+                            </div>
+                            
+                            <!-- 祭奠区域 -->
+                            <div class="bg-dark border border-gray-800 rounded-lg p-6 mb-8">
+                                <h4 class="text-xl font-bold mb-4 text-secondary">祭奠仪式</h4>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <button id="incense-btn" class="flex flex-col items-center p-4 bg-dark-gray rounded-lg hover:bg-gray-800 transition-colors">
+                                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/0e3d52b5c089f98f0d9dd2068c6e8a39~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=zE0WG7S7ggApw5VB2QA%2FX%2FQ0hGc%3D" alt="上香" class="w-16 h-16 object-contain mb-2">
+                                        <span class="text-sm">上香</span>
+                                    </button>
+                                    <button id="flower-btn" class="flex flex-col items-center p-4 bg-dark-gray rounded-lg hover:bg-gray-800 transition-colors">
+                                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/74720cacd1a94cb19ea41ed422a4c29e~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202602041121119EB26660A89C3404CD41&rrcfp=f06b921b&x-expires=1772767324&x-signature=9MSOdXuqBw8pVV52py7DVVh1M8E%3D" alt="献花" class="w-16 h-16 object-contain mb-2">
+                                        <span class="text-sm">献花</span>
+                                    </button>
+                                    <button id="paper-btn" class="flex flex-col items-center p-4 bg-dark-gray rounded-lg hover:bg-gray-800 transition-colors">
+                                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f365f8f50b1346b9868a8ad08ff22ec8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202602041121119EB26660A89C3404CD41&rrcfp=f06b921b&x-expires=1772767324&x-signature=5nX6MXO%2BNVPbedsHB9AeeiUEDn0%3D" alt="烧纸" class="w-16 h-16 object-contain mb-2">
+                                        <span class="text-sm">烧纸</span>
+                                    </button>
+                                    <button id="wine-btn" class="flex flex-col items-center p-4 bg-dark-gray rounded-lg hover:bg-gray-800 transition-colors">
+                                        <i class="fa fa-glass text-4xl text-secondary mb-2"></i>
+                                        <span class="text-sm">祭酒</span>
+                                    </button>
+                                </div>
+                                
+                                <!-- 祭奠动画区域 -->
+                                <div id="ritual-area" class="mt-6 h-40 bg-dark rounded-lg relative overflow-hidden">
+                                    <!-- 动画将在这里动态生成 -->
+                                </div>
+                            </div>
+                            
+                            <!-- 生平事迹 -->
+                            <div class="bg-dark border border-gray-800 rounded-lg p-6 mb-8">
+                                <h4 class="text-xl font-bold mb-4 text-secondary">生平事迹</h4>
+                                <p class="text-gray-300 leading-relaxed">
+                                    张公讳德，1945年生于山东省济南市，幼年家境贫寒，但勤奋好学，青年时期参军报国，
+                                    复员后进入工厂工作，任劳任怨，多次被评为先进工作者。为人忠厚老实，乐于助人，
+                                    邻里关系融洽。婚后育有二子一女，教子有方，子女均事业有成。退休后，
+                                    热心社区公益，积极参与老年活动，深受大家尊敬和爱戴。
+                                    2023年3月20日，因突发心脏病，与世长辞，享年78岁。
+                                    张公英明，永垂不朽！
+                                </p>
+                            </div>
+                            
+                            <!-- 纪念照片 -->
+                            <div class="bg-dark border border-gray-800 rounded-lg p-6 mb-8">
+                                <h4 class="text-xl font-bold mb-4 text-secondary">纪念照片</h4>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <div class="bg-dark-gray rounded-lg overflow-hidden">
+                                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/86739c6833dd710d4bc149de55a64d3b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=RbqHHcWDG7g%2FGUu1otWvnhM7%2BUY%3D" alt="纪念照片" class="w-full h-32 object-cover">
+                                    </div>
+                                    <div class="bg-dark-gray rounded-lg overflow-hidden">
+                                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/be169fd44fc2817c50dc31bd95a22c6d~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=SVBLkoRdTEYJFH%2B8KwDS3BCjjwM%3D" alt="纪念照片" class="w-full h-32 object-cover">
+                                    </div>
+                                    <div class="bg-dark-gray rounded-lg overflow-hidden">
+                                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/bec05a99268f80bd9959c5f7ea97c2b5~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=UENkiv01Bh4lkvkWx7R71ui0O%2B0%3D" alt="纪念照片" class="w-full h-32 object-cover">
+                                    </div>
+                                    <div class="bg-dark-gray rounded-lg overflow-hidden flex items-center justify-center p-4">
+                                        <button class="text-gray-400 hover:text-secondary">
+                                            <i class="fa fa-plus text-2xl"></i>
+                                            <span class="block text-sm mt-1">添加照片</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- AI助手入口 -->
+                            <div class="bg-dark border border-gray-800 rounded-lg p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-xl font-bold text-secondary">AI智能助手</h4>
+                                    <button id="chat-with-ai-btn" class="px-4 py-2 bg-primary text-white hover:bg-opacity-80 transition-colors rounded">
+                                        开始对话
+                                    </button>
+                                </div>
+                                <p class="text-gray-400">
+                                    通过AI技术，还原逝者音容笑貌，进行对话互动，缓解思念之情。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 创建灵堂模态框 -->
+                <div id="create-memorial-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 modal">
+                    <div class="bg-dark-gray border border-gray-800 rounded-lg w-full max-w-2xl">
+                        <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-secondary">创建新灵堂</h3>
+                            <button id="close-create-memorial-modal" class="text-gray-400 hover:text-white">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <form id="create-memorial-form">
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">逝者姓名</label>
+                                    <input type="text" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">生卒年月</label>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <input type="date" class="bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                        <input type="date" class="bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">关系</label>
+                                    <select class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                        <option>父亲</option>
+                                        <option>母亲</option>
+                                        <option>祖父</option>
+                                        <option>祖母</option>
+                                        <option>其他</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">灵堂背景</label>
+                                    <div class="grid grid-cols-3 gap-4">
+                                        <div class="border border-gray-700 rounded overflow-hidden cursor-pointer hover:border-secondary">
+                                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/eb720d255a97590441e9810585422888~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=%2FVzOnlzWlj7s7FF1uLLOD%2Bi5ve4%3D" alt="背景1" class="w-full h-20 object-cover">
+                                        </div>
+                                        <div class="border border-gray-700 rounded overflow-hidden cursor-pointer hover:border-secondary">
+                                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/86739c6833dd710d4bc149de55a64d3b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=RbqHHcWDG7g%2FGUu1otWvnhM7%2BUY%3D" alt="背景2" class="w-full h-20 object-cover">
+                                        </div>
+                                        <div class="border border-gray-700 rounded overflow-hidden cursor-pointer hover:border-secondary">
+                                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/be169fd44fc2817c50dc31bd95a22c6d~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=SVBLkoRdTEYJFH%2B8KwDS3BCjjwM%3D" alt="背景3" class="w-full h-20 object-cover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-6">
+                                    <label class="block text-gray-300 mb-2">生平事迹</label>
+                                    <textarea class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary h-32"></textarea>
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="button" id="cancel-create-memorial" class="px-4 py-2 border border-gray-700 text-gray-300 hover:border-gray-500 mr-4">取消</button>
+                                    <button type="submit" class="px-6 py-2 bg-primary text-white hover:bg-opacity-80">创建</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 家族宗祠页面 -->
+        <section id="family" class="min-h-screen bg-dark py-12 hidden section-transition">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-serif font-bold mb-8 text-center text-secondary">
+                    家族宗祠
+                </h2>
+                
+                <!-- 家族树 -->
+                <div class="bg-dark-gray border border-gray-800 rounded-lg p-6 mb-8">
+                    <h3 class="text-xl font-bold mb-6 text-secondary">家族树</h3>
+                    <div class="flex justify-center">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/3f1218244e6f63c2b9bc7f8316504539~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1785727298&x-signature=NH4TxS29oy3FQmOZKpDdki4gBEg%3D" alt="家族树" class="max-w-full h-auto">
+                    </div>
+                    <div class="flex justify-center mt-6">
+                        <button id="add-family-member-btn" class="px-4 py-2 bg-primary text-white hover:bg-opacity-80 transition-colors rounded flex items-center">
+                            <i class="fa fa-plus mr-2"></i> 添加成员
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 家族成员列表 -->
+                <div class="bg-dark-gray border border-gray-800 rounded-lg p-6">
+                    <h3 class="text-xl font-bold mb-6 text-secondary">家族成员</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="py-3 px-4">姓名</th>
+                                    <th class="py-3 px-4">生卒年月</th>
+                                    <th class="py-3 px-4">关系</th>
+                                    <th class="py-3 px-4">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-800 hover:bg-gray-800">
+                                    <td class="py-3 px-4">张公讳德</td>
+                                    <td class="py-3 px-4">1945-05-15 至 2023-03-20</td>
+                                    <td class="py-3 px-4">父亲</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-secondary hover:text-white mr-3">查看</button>
+                                        <button class="text-gray-400 hover:text-white">编辑</button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-800 hover:bg-gray-800">
+                                    <td class="py-3 px-4">李母讳秀兰</td>
+                                    <td class="py-3 px-4">1950-08-10 至 2022-11-05</td>
+                                    <td class="py-3 px-4">母亲</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-secondary hover:text-white mr-3">查看</button>
+                                        <button class="text-gray-400 hover:text-white">编辑</button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-800 hover:bg-gray-800">
+                                    <td class="py-3 px-4">张公讳建国</td>
+                                    <td class="py-3 px-4">1920-03-25 至 1998-12-10</td>
+                                    <td class="py-3 px-4">祖父</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-secondary hover:text-white mr-3">查看</button>
+                                        <button class="text-gray-400 hover:text-white">编辑</button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-800 hover:bg-gray-800">
+                                    <td class="py-3 px-4">王母讳桂英</td>
+                                    <td class="py-3 px-4">1922-06-18 至 2005-09-03</td>
+                                    <td class="py-3 px-4">祖母</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-secondary hover:text-white mr-3">查看</button>
+                                        <button class="text-gray-400 hover:text-white">编辑</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 家族故事 -->
+                <div class="bg-dark-gray border border-gray-800 rounded-lg p-6 mt-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-secondary">家族故事</h3>
+                        <button id="generate-story-btn" class="px-4 py-2 bg-primary text-white hover:bg-opacity-80 transition-colors rounded flex items-center">
+                            <i class="fa fa-magic mr-2"></i> 生成故事
+                        </button>
+                    </div>
+                    <div class="bg-dark border border-gray-800 rounded-lg p-4 min-h-[200px]">
+                        <p class="text-gray-300 leading-relaxed">
+                            张氏家族源自山东省济南市，自清朝末年定居于此。先祖张公讳福全，以农耕为业，
+                            勤劳节俭，逐渐积累家业。至祖父张公讳建国一代，正值国家动荡时期，
+                            毅然投身革命，为国家独立和民族解放事业贡献力量。父亲张公讳德，
+                            继承了祖辈的优良传统，吃苦耐劳，诚实正直，在平凡的岗位上默默奉献。
+                            张氏家族世代传承"诚信、友善、勤劳、节俭"的家训，
+                            子孙后代均以此为准则，在各自的领域努力奋斗，为家族争光添彩。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 添加家族成员模态框 -->
+                <div id="add-family-member-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 modal">
+                    <div class="bg-dark-gray border border-gray-800 rounded-lg w-full max-w-2xl">
+                        <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-secondary">添加家族成员</h3>
+                            <button id="close-add-family-member-modal" class="text-gray-400 hover:text-white">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <form id="add-family-member-form">
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">姓名</label>
+                                    <input type="text" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">生卒年月</label>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <input type="date" class="bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                        <input type="date" class="bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">关系</label>
+                                    <select class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                        <option>父亲</option>
+                                        <option>母亲</option>
+                                        <option>祖父</option>
+                                        <option>祖母</option>
+                                        <option>儿子</option>
+                                        <option>女儿</option>
+                                        <option>其他</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">父亲姓名</label>
+                                    <input type="text" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="mb-6">
+                                    <label class="block text-gray-300 mb-2">简介</label>
+                                    <textarea class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary h-32"></textarea>
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="button" id="cancel-add-family-member" class="px-4 py-2 border border-gray-700 text-gray-300 hover:border-gray-500 mr-4">取消</button>
+                                    <button type="submit" class="px-6 py-2 bg-primary text-white hover:bg-opacity-80">添加</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI助手页面 -->
+        <section id="ai-assistant" class="min-h-screen bg-dark py-12 hidden section-transition">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-serif font-bold mb-8 text-center text-secondary">
+                    AI智能助手
+                </h2>
+                
+                <div class="max-w-4xl mx-auto bg-dark-gray border border-gray-800 rounded-lg overflow-hidden">
+                    <!-- 聊天头部 -->
+                    <div class="bg-dark border-b border-gray-800 p-4 flex items-center">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/c1f34cbef29946a5808a7674c4aa5fc8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202602041121119EB26660A89C3404CD41&rrcfp=f06b921b&x-expires=1772767324&x-signature=gf3lk7xM6Vdiq6CH9g3xje24tgc%3D" alt="AI助手" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h3 class="font-bold text-white">张公讳德 (AI)</h3>
+                            <p class="text-xs text-gray-400">基于您提供的信息生成</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 聊天内容区域 -->
+                    <div id="chat-messages" class="p-4 h-96 overflow-y-auto scrollbar-hide">
+                        <!-- AI消息 -->
+                        <div class="flex mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-2 flex-shrink-0">
+                                <i class="fa fa-user text-white text-xs"></i>
+                            </div>
+                            <div class="bg-dark rounded-lg p-3 max-w-[80%]">
+                                <p class="text-gray-300">
+                                    孩子，看到你来看我，我很高兴。最近过得怎么样？工作还顺利吗？
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 用户消息 -->
+                        <div class="flex justify-end mb-4">
+                            <div class="bg-primary bg-opacity-20 rounded-lg p-3 max-w-[80%]">
+                                <p class="text-white">
+                                    爸爸，我很好，工作还算顺利。就是有时候会很想您，特别是遇到困难的时候。
+                                </p>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center ml-2 flex-shrink-0">
+                                <i class="fa fa-user text-dark text-xs"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- AI消息 -->
+                        <div class="flex mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-2 flex-shrink-0">
+                                <i class="fa fa-user text-white text-xs"></i>
+                            </div>
+                            <div class="bg-dark rounded-lg p-3 max-w-[80%]">
+                                <p class="text-gray-300">
+                                    傻孩子，人生哪有一帆风顺的。遇到困难不要怕，想想我教你的：坚持、努力、不放弃。
+                                    你从小就很坚强，我相信你一定能克服一切困难的。要是实在累了，就回家看看，
+                                    爸爸永远在这里支持你。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 输入区域 -->
+                    <div class="border-t border-gray-800 p-4">
+                        <div class="flex items-center">
+                            <button class="text-gray-400 hover:text-secondary mr-3">
+                                <i class="fa fa-microphone text-xl"></i>
+                            </button>
+                            <input type="text" id="chat-input" placeholder="输入消息..." class="flex-grow bg-dark border border-gray-700 rounded-full px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                            <button id="send-message-btn" class="ml-3 w-10 h-10 rounded-full bg-primary flex items-center justify-center hover:bg-opacity-80">
+                                <i class="fa fa-paper-plane text-white"></i>
+                            </button>
+                        </div>
+                        <div class="flex justify-center mt-3">
+                            <div class="flex space-x-2">
+                                <button class="quick-reply-btn px-3 py-1 text-xs bg-dark border border-gray-700 rounded-full text-gray-300 hover:border-secondary hover:text-secondary">
+                                    我想您了
+                                </button>
+                                <button class="quick-reply-btn px-3 py-1 text-xs bg-dark border border-gray-700 rounded-full text-gray-300 hover:border-secondary hover:text-secondary">
+                                    最近工作很忙
+                                </button>
+                                <button class="quick-reply-btn px-3 py-1 text-xs bg-dark border border-gray-700 rounded-full text-gray-300 hover:border-secondary hover:text-secondary">
+                                    家人都好
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI助手说明 -->
+                <div class="max-w-4xl mx-auto mt-8 bg-dark-gray border border-gray-800 rounded-lg p-6">
+                    <h3 class="text-xl font-bold mb-4 text-secondary">关于AI助手</h3>
+                    <p class="text-gray-300 mb-4">
+                        AI助手基于您提供的逝者信息，通过人工智能技术模拟逝者的语言风格和性格特点，
+                        为您提供情感支持和心理慰藉。请注意，AI助手仅作为情感寄托，
+                        并不能真正替代逝者。
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-gray-400 text-sm">AI助手使用状态：</span>
+                            <span class="text-green-500 text-sm ml-2">已激活</span>
+                        </div>
+                        <button id="customize-ai-btn" class="px-4 py-2 border border-secondary text-secondary hover:bg-secondary hover:text-dark transition-colors rounded">
+                            自定义AI助手
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 时光信箱页面 -->
+        <section id="mailbox" class="min-h-screen bg-dark py-12 hidden section-transition">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-serif font-bold mb-8 text-center text-secondary">
+                    时光信箱
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 左侧：写信区域 -->
+                    <div class="md:col-span-1">
+                        <div class="bg-dark-gray border border-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-bold mb-4 text-secondary">写一封信</h3>
+                            <form id="mail-form">
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">收件人</label>
+                                    <select class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                        <option>张公讳德</option>
+                                        <option>李母讳秀兰</option>
+                                        <option>张公讳建国</option>
+                                        <option>王母讳桂英</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">主题</label>
+                                    <input type="text" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-300 mb-2">发送日期</label>
+                                    <input type="date" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="mb-6">
+                                    <label class="block text-gray-300 mb-2">内容</label>
+                                    <textarea class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary h-48"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-2 bg-primary text-white hover:bg-opacity-80 transition-colors rounded">
+                                    发送信件
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- 右侧：信件列表 -->
+                    <div class="md:col-span-2">
+                        <div class="bg-dark-gray border border-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-bold mb-4 text-secondary">我的信件</h3>
+                            
+                            <!-- 待发送信件 -->
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold mb-3 text-gray-300">待发送</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-dark border border-gray-800 rounded-lg p-4 hover:border-secondary cursor-pointer">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <h5 class="font-bold text-white">给爸爸的生日祝福</h5>
+                                            <span class="text-xs text-gray-400">2023-05-15</span>
+                                        </div>
+                                        <p class="text-gray-400 text-sm line-clamp-2">
+                                            爸爸，今天是您的生日，虽然您已经不在我们身边，但我们永远怀念您。希望您在天堂一切安好...
+                                        </p>
+                                    </div>
+                                    <div class="bg-dark border border-gray-800 rounded-lg p-4 hover:border-secondary cursor-pointer">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <h5 class="font-bold text-white">母亲节的思念</h5>
+                                            <span class="text-xs text-gray-400">2023-05-14</span>
+                                        </div>
+                                        <p class="text-gray-400 text-sm line-clamp-2">
+                                            妈妈，今天是母亲节，我想您了。您做的红烧肉，您织的毛衣，您的笑容，我都记得...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 已发送信件 -->
+                            <div>
+                                <h4 class="text-lg font-bold mb-3 text-gray-300">已发送</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-dark border border-gray-800 rounded-lg p-4 hover:border-secondary cursor-pointer">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <h5 class="font-bold text-white">清明节的思念</h5>
+                                            <span class="text-xs text-gray-400">2023-04-05</span>
+                                        </div>
+                                        <p class="text-gray-400 text-sm line-clamp-2">
+                                            爸爸，今天是清明节，我们来看您了。您在那边还好吗？我们都很想您...
+                                        </p>
+                                    </div>
+                                    <div class="bg-dark border border-gray-800 rounded-lg p-4 hover:border-secondary cursor-pointer">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <h5 class="font-bold text-white">新年祝福</h5>
+                                            <span class="text-xs text-gray-400">2023-01-22</span>
+                                        </div>
+                                        <p class="text-gray-400 text-sm line-clamp-2">
+                                            爸爸妈妈，新年快乐！这是我们第一个没有你们的新年，家里很冷清...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 时光信箱说明 -->
+                <div class="max-w-4xl mx-auto mt-8 bg-dark-gray border border-gray-800 rounded-lg p-6">
+                    <h3 class="text-xl font-bold mb-4 text-secondary">关于时光信箱</h3>
+                    <p class="text-gray-300">
+                        时光信箱是一个特殊的功能，允许您给逝者写一封信，并设置在特定的日期（如忌日、生日、节日等）
+                        收到"回复"。这些回复是基于AI技术，根据逝者的性格特点和您提供的信息生成的，
+                        旨在给您提供情感慰藉和心理支持。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 回到顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 底部导航 -->
+    <footer class="bg-dark-gray border-t border-gray-800 py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-leaf text-primary text-xl"></i>
+                        <span class="text-lg font-serif font-bold text-secondary">AI上坟系统</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-2">
+                        数字化传承孝道文化
+                    </p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-secondary">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-secondary">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-secondary">
+                        <i class="fa fa-qq text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-6 pt-6 text-center text-gray-500 text-sm">
+                <p>© 2023 AI上坟系统 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 modal">
+        <div class="bg-dark-gray border border-gray-800 rounded-lg w-full max-w-md">
+            <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-secondary">登录</h3>
+                <button id="close-login-modal" class="text-gray-400 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-300 mb-2">手机号/邮箱</label>
+                        <input type="text" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-300 mb-2">密码</label>
+                        <input type="password" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                    </div>
+                    <div class="flex justify-between items-center mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2">
+                            <span class="text-gray-400 text-sm">记住我</span>
+                        </label>
+                        <a href="#" class="text-secondary text-sm">忘记密码？</a>
+                    </div>
+                    <button type="submit" class="w-full py-2 bg-primary text-white hover:bg-opacity-80">登录</button>
+                </form>
+                <div class="mt-6 text-center">
+                    <p class="text-gray-400 text-sm">还没有账号？ <a href="#" id="switch-to-register" class="text-secondary">立即注册</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 modal">
+        <div class="bg-dark-gray border border-gray-800 rounded-lg w-full max-w-md">
+            <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-secondary">注册</h3>
+                <button id="close-register-modal" class="text-gray-400 hover:text-white">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="register-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-300 mb-2">手机号</label>
+                        <input type="text" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-300 mb-2">验证码</label>
+                        <div class="flex">
+                            <input type="text" class="flex-grow bg-dark border border-gray-700 rounded-l px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                            <button type="button" class="bg-secondary text-dark px-4 py-2 rounded-r">获取验证码</button>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-300 mb-2">设置密码</label>
+                        <input type="password" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-300 mb-2">确认密码</label>
+                        <input type="password" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-secondary">
+                    </div>
+                    <div class="flex items-center mb-6">
+                        <input type="checkbox" id="agree-terms" class="mr-2">
+                        <label for="agree-terms" class="text-gray-400 text-sm">
+                            我已阅读并同意 <a href="#" class="text-secondary">用户协议</a> 和 <a href="#" class="text-secondary">隐私政策</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full py-2 bg-primary text-white hover:bg-opacity-80">注册</button>
+                </form>
+                <div class="mt-6 text-center">
+                    <p class="text-gray-400 text-sm">已有账号？ <a href="#" id="switch-to-login" class="text-secondary">立即登录</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面导航
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有输入元素添加form-input类
+            const inputElements = document.querySelectorAll('input, select, textarea');
+            inputElements.forEach(input => {
+                input.classList.add('form-input');
+            });
+            
+            // 为所有按钮添加btn-primary类
+            const buttonElements = document.querySelectorAll('button:not(.quick-reply-btn)');
+            buttonElements.forEach(button => {
+                button.classList.add('btn-primary');
+            });
+            
+            // 导航链接点击事件
+            const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showSection(targetId);
+                    
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+            
+            // 移动端菜单按钮点击事件
+            document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+            
+            // 首页按钮点击事件
+            document.getElementById('create-memorial-btn').addEventListener('click', function() {
+                showSection('memorial');
+                showModal('create-memorial-modal');
+            });
+            
+            document.getElementById('explore-btn').addEventListener('click', function() {
+                showSection('memorial');
+            });
+            
+            // 灵堂相关事件
+            const enterMemorialBtns = document.querySelectorAll('.enter-memorial-btn');
+            enterMemorialBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    showModal('memorial-modal');
+                });
+            });
+            
+            document.getElementById('close-memorial-modal').addEventListener('click', function() {
+                hideModal('memorial-modal');
+            });
+            
+            document.getElementById('create-memorial-card').addEventListener('click', function() {
+                showModal('create-memorial-modal');
+            });
+            
+            document.getElementById('close-create-memorial-modal').addEventListener('click', function() {
+                hideModal('create-memorial-modal');
+            });
+            
+            document.getElementById('cancel-create-memorial').addEventListener('click', function() {
+                hideModal('create-memorial-modal');
+            });
+            
+            document.getElementById('create-memorial-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // 模拟表单提交
+                hideModal('create-memorial-modal');
+                alert('灵堂创建成功！');
+            });
+            
+            // 祭奠仪式按钮点击事件
+            document.getElementById('incense-btn').addEventListener('click', function() {
+                performRitual('incense');
+            });
+            
+            document.getElementById('flower-btn').addEventListener('click', function() {
+                performRitual('flower');
+            });
+            
+            document.getElementById('paper-btn').addEventListener('click', function() {
+                performRitual('paper');
+            });
+            
+            document.getElementById('wine-btn').addEventListener('click', function() {
+                performRitual('wine');
+            });
+            
+            // 家族宗祠相关事件
+            document.getElementById('add-family-member-btn').addEventListener('click', function() {
+                showModal('add-family-member-modal');
+            });
+            
+            document.getElementById('close-add-family-member-modal').addEventListener('click', function() {
+                hideModal('add-family-member-modal');
+            });
+            
+            document.getElementById('cancel-add-family-member').addEventListener('click', function() {
+                hideModal('add-family-member-modal');
+            });
+            
+            document.getElementById('add-family-member-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // 模拟表单提交
+                hideModal('add-family-member-modal');
+                alert('家族成员添加成功！');
+            });
+            
+            document.getElementById('generate-story-btn').addEventListener('click', function() {
+                alert('家族故事生成中，请稍候...');
+                // 模拟生成过程
+                setTimeout(() => {
+                    alert('家族故事生成成功！');
+                }, 1500);
+            });
+            
+            // AI助手相关事件
+            document.getElementById('chat-with-ai-btn').addEventListener('click', function() {
+                showSection('ai-assistant');
+            });
+            
+            document.getElementById('send-message-btn').addEventListener('click', function() {
+                sendMessage();
+            });
+            
+            document.getElementById('chat-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            const quickReplyBtns = document.querySelectorAll('.quick-reply-btn');
+            quickReplyBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const message = this.textContent.trim();
+                    document.getElementById('chat-input').value = message;
+                    sendMessage();
+                });
+            });
+            
+            document.getElementById('customize-ai-btn').addEventListener('click', function() {
+                alert('AI助手自定义功能即将上线，敬请期待！');
+            });
+            
+            // 登录注册相关事件
+            document.getElementById('login-btn').addEventListener('click', function() {
+                showModal('login-modal');
+            });
+            
+            document.getElementById('close-login-modal').addEventListener('click', function() {
+                hideModal('login-modal');
+            });
+            
+            document.getElementById('register-btn').addEventListener('click', function() {
+                showModal('register-modal');
+            });
+            
+            document.getElementById('close-register-modal').addEventListener('click', function() {
+                hideModal('register-modal');
+            });
+            
+            document.getElementById('switch-to-register').addEventListener('click', function(e) {
+                e.preventDefault();
+                hideModal('login-modal');
+                setTimeout(() => {
+                    showModal('register-modal');
+                }, 300);
+            });
+            
+            document.getElementById('switch-to-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                hideModal('register-modal');
+                setTimeout(() => {
+                    showModal('login-modal');
+                }, 300);
+            });
+            
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // 模拟登录
+                hideModal('login-modal');
+                alert('登录成功！');
+            });
+            
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // 模拟注册
+                hideModal('register-modal');
+                alert('注册成功！');
+            });
+            
+            // 时光信箱相关事件
+            document.getElementById('mail-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // 模拟发送信件
+                alert('信件已保存，将在指定日期发送！');
+                this.reset();
+            });
+            
+            // 初始化页面
+            showSection('home');
+            
+            // 回到顶部按钮功能
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            // 监听页面滚动事件
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    backToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopBtn.classList.remove('opacity-100', 'visible');
+                    backToTopBtn.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            // 点击回到顶部按钮
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 显示指定部分，隐藏其他部分
+        function showSection(sectionId) {
+            const sections = ['home', 'memorial', 'family', 'ai-assistant', 'mailbox'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (id === sectionId) {
+                    section.classList.remove('hidden');
+                    setTimeout(() => {
+                        section.classList.add('active');
+                    }, 10);
+                } else {
+                    section.classList.remove('active');
+                    setTimeout(() => {
+                        section.classList.add('hidden');
+                    }, 500);
+                }
+            });
+        }
+        
+        // 显示模态框
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+        }
+        
+        // 隐藏模态框
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+        
+        // 执行祭奠仪式
+        function performRitual(type) {
+            const ritualArea = document.getElementById('ritual-area');
+            ritualArea.innerHTML = '';
+            
+            switch (type) {
+                case 'incense':
+                    // 创建香
+                    const incense = document.createElement('div');
+                    incense.className = 'incense-smoke absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-20 bg-yellow-800 rounded-full';
+                    ritualArea.appendChild(incense);
+                    break;
+                    
+                case 'flower':
+                    // 创建花瓣
+                    for (let i = 0; i < 10; i++) {
+                        const petal = document.createElement('div');
+                        petal.className = 'petal';
+                        petal.style.left = `${Math.random() * 100}%`;
+                        petal.style.top = `${Math.random() * 100}%`;
+                        petal.style.animationDelay = `${Math.random() * 3}s`;
+                        ritualArea.appendChild(petal);
+                    }
+                    break;
+                    
+                case 'paper':
+                    // 创建火焰
+                    const fire = document.createElement('div');
+                    fire.className = 'fire absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2';
+                    ritualArea.appendChild(fire);
+                    break;
+                    
+                case 'wine':
+                    // 创建酒杯和酒
+                    const wineGlass = document.createElement('div');
+                    wineGlass.className = 'absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-16 border-2 border-white rounded-b-lg';
+                    
+                    const wine = document.createElement('div');
+                    wine.className = 'absolute bottom-0 left-0 right-0 bg-red-800 rounded-b-lg h-0 transition-all duration-1000';
+                    
+                    wineGlass.appendChild(wine);
+                    ritualArea.appendChild(wineGlass);
+                    
+                    // 动画效果
+                    setTimeout(() => {
+                        wine.style.height = '70%';
+                    }, 100);
+                    break;
+            }
+        }
+        
+        // 发送消息
+        function sendMessage() {
+            const chatInput = document.getElementById('chat-input');
+            const message = chatInput.value.trim();
+            
+            if (message) {
+                const chatMessages = document.getElementById('chat-messages');
+                
+                // 添加用户消息
+                const userMessageHTML = `
+                    <div class="flex justify-end mb-4">
+                        <div class="bg-primary bg-opacity-20 rounded-lg p-3 max-w-[80%]">
+                            <p class="text-white">${message}</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center ml-2 flex-shrink-0">
+                            <i class="fa fa-user text-dark text-xs"></i>
+                        </div>
+                    </div>
+                `;
+                chatMessages.insertAdjacentHTML('beforeend', userMessageHTML);
+                
+                // 清空输入框
+                chatInput.value = '';
+                
+                // 滚动到底部
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // 模拟AI回复
+                setTimeout(() => {
+                    const aiResponses = [
+                        "孩子，我知道你很想念我，但请记住，我永远在你心里。你要好好生活，照顾好自己和家人。",
+                        "看到你这么懂事，我很欣慰。记住，无论遇到什么困难，都要坚强面对，爸爸相信你。",
+                        "时间过得真快，仿佛昨天你还是个孩子。现在你已经长大成人，我为你感到骄傲。",
+                        "人生总有起伏，但请记住，困难只是暂时的。保持乐观的心态，一切都会好起来的。",
+                        "感谢你一直记得我，我也很想念你。希望你能珍惜当下，过好每一天。"
+                    ];
+                    
+                    const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                    
+                    const aiMessageHTML = `
+                        <div class="flex mb-4">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-2 flex-shrink-0">
+                                <i class="fa fa-user text-white text-xs"></i>
+                            </div>
+                            <div class="bg-dark rounded-lg p-3 max-w-[80%]">
+                                <p class="text-gray-300">${randomResponse}</p>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.insertAdjacentHTML('beforeend', aiMessageHTML);
+                    
+                    // 滚动到底部
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+        
+        // API基础URL
+        const API_BASE_URL = 'http://localhost:3000/api';
+        
+        // 存储用户信息和token
+        let currentUser = null;
+        let authToken = null;
+        
+        // 检查用户是否已登录
+        function checkLoginStatus() {
+            authToken = localStorage.getItem('authToken');
+            if (authToken) {
+                // 验证token有效性
+                fetch(`${API_BASE_URL}/users/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.user) {
+                        currentUser = data.user;
+                        updateUIForLoggedInUser();
+                    } else {
+                        localStorage.removeItem('authToken');
+                        authToken = null;
+                        currentUser = null;
+                        updateUIForLoggedOutUser();
+                    }
+                })
+                .catch(error => {
+                    console.error('验证登录状态失败:', error);
+                    localStorage.removeItem('authToken');
+                    authToken = null;
+                    currentUser = null;
+                    updateUIForLoggedOutUser();
+                });
+            } else {
+                updateUIForLoggedOutUser();
+            }
+        }
+        
+        // 更新登录状态的UI
+        function updateUIForLoggedInUser() {
+            document.getElementById('login-btn').textContent = currentUser.name;
+            document.getElementById('register-btn').textContent = '退出登录';
+            document.getElementById('register-btn').addEventListener('click', logout);
+        }
+        
+        function updateUIForLoggedOutUser() {
+            document.getElementById('login-btn').textContent = '登录';
+            document.getElementById('register-btn').textContent = '注册';
+            document.getElementById('register-btn').removeEventListener('click', logout);
+        }
+        
+        // 登录
+        function login(username, password) {
+            return fetch(`${API_BASE_URL}/users/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.token) {
+                    authToken = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('authToken', authToken);
+                    updateUIForLoggedInUser();
+                    return true;
+                } else {
+                    throw new Error(data.message || '登录失败');
+                }
+            });
+        }
+        
+        // 注册
+        function register(username, password, name, email, phone) {
+            return fetch(`${API_BASE_URL}/users/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password, name, email, phone })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.token) {
+                    authToken = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('authToken', authToken);
+                    updateUIForLoggedInUser();
+                    return true;
+                } else {
+                    throw new Error(data.message || '注册失败');
+                }
+            });
+        }
+        
+        // 退出登录
+        function logout() {
+            localStorage.removeItem('authToken');
+            authToken = null;
+            currentUser = null;
+            updateUIForLoggedOutUser();
+        }
+        
+        // 获取灵堂列表
+        function getMemorials() {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/memorials`, {
+                headers: {
+                    'Authorization': `Bearer ${authToken}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => data.memorials);
+        }
+        
+        // 创建灵堂
+        function createMemorial(memorialData) {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/memorials`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                body: JSON.stringify(memorialData)
+            })
+            .then(response => response.json())
+            .then(data => data.memorial);
+        }
+        
+        // 获取灵堂详情
+        function getMemorialDetail(id) {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/memorials/${id}`, {
+                headers: {
+                    'Authorization': `Bearer ${authToken}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => data.memorial);
+        }
+        
+        // 获取家族成员列表
+        function getFamilyMembers() {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/family`, {
+                headers: {
+                    'Authorization': `Bearer ${authToken}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => data.members);
+        }
+        
+        // 添加家族成员
+        function addFamilyMember(memberData) {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/family`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                body: JSON.stringify(memberData)
+            })
+            .then(response => response.json())
+            .then(data => data.member);
+        }
+        
+        // 获取时光信箱邮件列表
+        function getMailboxMessages() {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/mailbox`, {
+                headers: {
+                    'Authorization': `Bearer ${authToken}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => data.mails);
+        }
+        
+        // 发送邮件
+        function sendMail(mailData) {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/mailbox`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                body: JSON.stringify(mailData)
+            })
+            .then(response => response.json())
+            .then(data => data.mail);
+        }
+        
+        // 与AI助手对话
+        function chatWithAI(memorialId, message) {
+            if (!authToken) return Promise.reject('未登录');
+            
+            return fetch(`${API_BASE_URL}/ai/chat`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                body: JSON.stringify({ memorialId, message })
+            })
+            .then(response => response.json())
+            .then(data => data.reply);
+        }
+        
+        // 初始化登录状态检查
+        checkLoginStatus();
+    </script>
+</body>
+</html>

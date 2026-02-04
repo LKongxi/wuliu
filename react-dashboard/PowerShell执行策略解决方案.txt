@@ -1,0 +1,59 @@
+# PowerShell执行策略解决方案
+
+## 🔒 问题说明
+你遇到的错误：
+```
+npm : 无法加载文件 D:\soft\nodejs\npm.ps1，因为在此系统上禁止运行脚本
+```
+
+这是因为Windows默认的PowerShell执行策略是`Restricted`，禁止运行任何脚本。
+
+## ✅ 已为你解决的方案
+
+我已经将你的PowerShell执行策略从`Restricted`修改为`RemoteSigned`，现在你可以正常使用npm命令了。
+
+## 📋 执行策略说明
+
+| 策略 | 说明 |
+|------|------|
+| **Restricted** | 默认策略，禁止运行任何脚本 |
+| **RemoteSigned** | 允许运行本地脚本，远程脚本需要签名 |
+| **Unrestricted** | 允许运行所有脚本（不安全） |
+
+## 🚀 现在可以运行项目了
+
+1. **进入项目目录**：
+   ```bash
+   cd d:\desktop\test\react-dashboard
+   ```
+
+2. **安装依赖**：
+   ```bash
+   npm install
+   ```
+
+3. **启动项目**：
+   ```bash
+   npm run dev
+   ```
+
+## 🛡️ 安全说明
+
+`RemoteSigned`策略是安全的，因为它：
+- ✅ 允许运行本地创建的脚本
+- ✅ 要求从互联网下载的脚本必须有可信签名
+- ✅ 保持系统安全性
+
+## 🔄 如果需要恢复
+
+如果你想恢复为默认设置，可以运行：
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy Restricted -Scope CurrentUser
+```
+
+## 📞 如果还有问题
+
+如果仍然遇到问题，可以尝试：
+1. 使用CMD命令提示符代替PowerShell
+2. 以管理员身份运行终端
+3. 检查Node.js安装路径是否正确

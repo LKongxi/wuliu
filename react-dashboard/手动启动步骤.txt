@@ -1,0 +1,51 @@
+# 🚀 手动启动步骤
+
+## 步骤1：安装Node.js
+**方法A - 官网下载（推荐）**
+1. 打开浏览器访问：https://nodejs.org/
+2. 点击绿色"LTS"按钮下载
+3. 运行下载的安装程序，全部默认选项即可
+4. 重启电脑或IDE
+
+**方法B - 直接下载**
+- 64位系统：https://nodejs.org/dist/v18.17.1/node-v18.17.1-x64.msi
+- 32位系统：https://nodejs.org/dist/v18.17.1/node-v18.17.1-x86.msi
+
+## 步骤2：验证安装
+安装完成后，打开新的命令提示符（Win+R，输入cmd）：
+```
+node --version
+npm --version
+```
+如果显示版本号，说明安装成功。
+
+## 步骤3：安装项目依赖
+1. 打开命令提示符
+2. 进入项目目录：
+   ```
+   cd d:\desktop\test\react-dashboard
+   ```
+3. 安装依赖：
+   ```
+   npm install
+   ```
+
+## 步骤4：启动项目
+```
+npm run dev
+```
+浏览器会自动打开 http://localhost:3000
+
+## 📞 遇到问题？
+如果安装过程中遇到问题：
+1. 检查网络连接
+2. 以管理员身份运行安装程序
+3. 暂时关闭杀毒软件
+4. 查看安装日志获取详细信息
+
+## 🔧 备用方案
+如果npm安装慢，可以使用淘宝镜像：
+```
+npm config set registry https://registry.npmmirror.com
+npm install
+```

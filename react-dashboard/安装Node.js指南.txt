@@ -1,0 +1,39 @@
+# Node.js 安装指南
+
+## 方法1：官方网站下载（推荐）
+1. 打开浏览器访问：https://nodejs.org/
+2. 点击首页的 "LTS" 下载按钮
+3. 下载完成后运行安装程序
+4. 保持默认设置，一直点击"Next"直到完成
+5. 重启你的终端或IDE
+6. 验证安装：
+   ```
+   node --version
+   npm --version
+   ```
+
+## 方法2：使用Node Version Manager（nvm-windows）
+1. 下载nvm-windows：https://github.com/coreybutler/nvm-windows/releases
+2. 安装nvm-windows
+3. 使用nvm安装Node.js：
+   ```
+   nvm install lts
+   nvm use lts
+   ```
+
+## 方法3：手动下载安装包
+1. 直接访问：https://nodejs.org/dist/v18.17.1/node-v18.17.1-x64.msi
+2. 下载后双击安装
+3. 重启终端
+
+## 安装完成后
+在 react-dashboard 目录中运行：
+```
+npm install
+npm run dev
+```
+
+## 验证安装成功
+如果看到版本号输出，说明安装成功：
+- Node.js: v18.x.x 或更高
+- npm: 9.x.x 或更高
